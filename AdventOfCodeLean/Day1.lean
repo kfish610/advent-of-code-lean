@@ -25,7 +25,7 @@ namespace First
     double lists.map List.mergeSort |>
       List.zip.uncurry |>
       List.map (Nat.dist.uncurry) |>
-      List.foldl Nat.add 0
+      List.sum
 
   #eval run solve
 end First
@@ -37,7 +37,7 @@ namespace Second
   def solve (lists : List Nat × List Nat) : Nat :=
     let counts  := counts lists.2
     let weights := lists.1.map (fun n => n * (counts.getD n 0))
-    weights.foldl Nat.add 0
+    weights.sum
 
   #eval run solve
 end Second
